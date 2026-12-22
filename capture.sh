@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CAPTURE_URL="${CAPTURE_URL:?Set CAPTURE_URL to the exact preview URL}"
-CAPTURE_DIR="${CAPTURE_DIR:?Set CAPTURE_DIR to the evidence directory}"
+CAPTURE_DIR="${CAPTURE_DIR:-${RUNNER_TEMP:-/home/runner/work/_temp}/captures}"
 RUNTIME_DIR="${RUNTIME_DIR:-/home/runner/work/_temp/omgithub-runtime}"
-export CAPTURE_URL CAPTURE_DIR
 
 run() {
   /usr/bin/time -p "$@"
 }
 
 run mkdir -p "$CAPTURE_DIR"
-# Use the worker's isolated browser driver; it opens CAPTURE_URL, waits for the
-# game canvas, saves desktop/mobile PNGs, and closes the browser it launched.
-run env CAPTURE_STRICT=1 CAPTURE_READY_SELECTOR='canvas#game' node "$RUNTIME_DIR/scripts/default-capture.mjs"
+# This worker-provided Playwright runner opens CAPTURE_URL itself, waits for the
+# WebGL canvas, captures both viewport sizes, closes its browser, and leaves the
+# application server untouched. Exit 75 is reserved for transient browser/network
+# infrastructure failures; rendering, HTTP, and script failures remain exit 1.
+run env CAPTURE_URL="$CAPTURE_URL" CAPTURE_DIR="$CAPTURE_DIR" \
+  CAPTURE_STRICT=1 CAPTURE_AUTO_START=false CAPTURE_READY_SELECTOR='#game canvas' \
+  node "$RUNTIME_DIR/scripts/default-capture.mjs"

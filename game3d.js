@@ -15,7 +15,7 @@ for(let i=0;i<pos.count;i++)pos.setY(i,heightAt(pos.getX(i),pos.getZ(i)));
 terrain.computeVertexNormals();const terrainMesh=new THREE.Mesh(terrain,new THREE.MeshStandardMaterial({color:0x79b86d,roughness:.92}));terrainMesh.receiveShadow=true;terrainMesh.castShadow=true;scene.add(terrainMesh);
 const water=new THREE.Mesh(new THREE.PlaneGeometry(90,25),new THREE.MeshPhysicalMaterial({color:0x58b5d2,transparent:true,opacity:.78,roughness:.18,metalness:.05}));water.rotation.x=-Math.PI/2;water.position.set(0,-.12,43);scene.add(water);
 
-function mat(c,rough=.7){return new THREE.MeshStandardMaterial({color:c,roughness})}
+function mat(c,rough=.7){return new THREE.MeshStandardMaterial({color:c,roughness:rough})}
 function box(w,h,d,c,x,y,z,parent=ground){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function addRoad(x,z,w=2,d=2){const road=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),mat(0x56666d));road.position.set(x,.22,z);road.receiveShadow=true;road.castShadow=true;ground.add(road);const lineMat=mat(0xe5c86c);if(w>d){for(let i=-.7;i<=.7;i+=.35){box(.06,.025,.35,0xe5c86c,x+i,.27,z)}}else{for(let i=-.7;i<=.7;i+=.35){box(.35,.025,.06,0xe5c86c,x,.27,z+i)}}}
 function tree(x,z,s=1){const g=new THREE.Group();const trunk=box(.18*s,1.4*s,.18*s,0x715840,x,0,z,g);const crown1=new THREE.Mesh(new THREE.IcosahedronGeometry(.75*s,1),mat(0x4e9650));crown1.position.set(x,1.65*s,z);crown1.castShadow=true;g.add(crown1);ground.add(g)}
