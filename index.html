@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Aurora City</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="topbar">
+    <div class="brand"><div class="brand-mark">A</div><div><b>AURORA</b><small>City Builder</small></div></div>
+    <div class="stats">
+      <div class="stat"><span class="coin">$</span><b id="money">48.2k</b><small id="income">+240/m</small></div>
+      <div class="stat people"> <span>♟</span><b id="population">1,284</b><small id="happiness">😀 94%</small></div>
+      <div class="stat energy"><span>ϟ</span><b id="energy">82</b><small>/ 100</small></div>
+    </div>
+  </div>
+
+  <div id="districtPill"><span>●</span> Distrito Central <b id="level">LV. 12</b></div>
+
+  <div id="quest">
+    <div class="quest-head"><span>OBJETIVOS</span><button id="closeQuest">×</button></div>
+    <div class="quest-row"><span class="quest-check">◆</span><div><b>Ciudad próspera</b><small>Construye 3 edificios</small><div class="progress"><i id="questProgress"></i></div></div><em id="questCount">0/3</em></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="buildPanel">
+    <div class="panelHandle"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="residential"><span>⌂</span><small>Viviendas</small></button>
+      <button class="tab" data-tab="commercial"><span>▦</span><small>Comercio</small></button>
+      <button class="tab" data-tab="services"><span>✚</span><small>Servicios</small></button>
+      <button class="tab" data-tab="roads"><span>▰</span><small>Calles</small></button>
+    </div>
+    <div id="catalog"></div>
+  </div>
+
+  <div id="cameraControls">
+    <button id="zoomIn">＋</button><button id="zoomOut">−</button><button id="resetView">⌂</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
